@@ -1,0 +1,301 @@
+# level | word | left meaning | right meaning | full meaning
+1|火车|fire|vehicle|train
+1|电脑|electricity|brain|computer
+1|电话|electricity|talk|telephone
+1|电影|electricity|shadow|film
+1|电视|electricity|sight|television
+1|手机|hand|machine|mobile phone
+1|飞机|fly|machine|plane
+1|牛奶|cow|milk|cow's milk
+1|鸡蛋|chicken|egg|hen's egg
+1|天气|sky|air|weather
+1|面包|flour|bundle|bread
+1|大学|big|study|university
+1|小学|small|study|primary school
+1|中国|middle|country|China
+1|书店|book|shop|bookshop
+1|白天|white|day|daytime
+1|明天|bright|day|tomorrow
+1|医院|heal|courtyard|hospital
+1|大家|big|home|everyone
+1|早饭|early|meal|breakfast
+1|饭店|meal|shop|restaurant
+1|今天|present|day|today
+1|今年|present|year|this year
+1|明年|bright|year|next year
+1|去年|go|year|last year
+1|开车|open|vehicle|to drive
+1|看病|look|illness|to see a doctor
+1|老师|old|master|teacher
+1|米饭|rice|meal|cooked rice
+1|女儿|woman|child|daughter
+1|起床|get up|bed|to get out of bed
+1|上班|go up|shift|to go to work
+1|下班|go down|shift|to finish work
+1|上课|go up|lesson|to go to class
+1|下课|go down|lesson|to finish class
+1|上午|on top|noon|morning, before noon
+1|下午|below|noon|afternoon
+1|下雨|go down|rain|to rain
+1|中学|middle|study|secondary school
+1|午饭|noon|meal|lunch
+1|晚饭|late|meal|dinner
+1|同学|same|study|classmate
+1|小时|small|time|hour
+1|学生|study|birth|student
+1|医生|heal|birth|doctor
+1|再见|again|see|goodbye
+1|昨天|past|day|yesterday
+1|做饭|make|meal|to cook
+1|高兴|high|excitement|glad
+1|汉字|Han Chinese|written character|Chinese character
+2|红茶|red|tea|black tea
+2|地铁|ground|iron|underground train
+2|机场|machine|field|airport
+2|机票|machine|ticket|plane ticket
+2|车站|vehicle|station|bus or train stop
+2|酒店|alcohol|shop|hotel
+2|药店|medicine|shop|pharmacy
+2|教室|teach|room|classroom
+2|篮球|basket|ball|basketball
+2|足球|foot|ball|football
+2|手表|hand|watch|wristwatch
+2|书包|book|bag|schoolbag
+2|门口|door|mouth|doorway
+2|门票|door|ticket|entrance ticket
+2|生日|birth|day|birthday
+2|上网|go up|net|to go online
+2|外国|outside|country|foreign country
+2|打车|hit|vehicle|to take a taxi
+2|跑步|run|step|to jog
+2|有时|have|time|sometimes
+2|绿茶|green|tea|green tea
+2|奶茶|milk|tea|milk tea
+2|黑色|black|colour|the colour black
+2|红色|red|colour|the colour red
+2|帮忙|help|busy|to help out
+2|出国|go out|country|to go abroad
+2|出门|go out|door|to leave the house
+2|打开|hit|open|to open something
+2|饭馆|meal|hall|small restaurant
+2|过年|pass|year|to celebrate New Year
+2|前面|front|face|in front
+2|后面|behind|face|at the back
+2|开学|open|study|start of the school term
+2|考试|test|try|exam
+2|快乐|quick|joy|joyful
+2|路上|road|on top|on the way
+2|商场|trade|field|shopping centre
+2|跳舞|jump|dance|to dance
+2|意思|idea|think|meaning
+2|左边|left|side|on the left
+2|右边|right|side|on the right
+2|走路|walk|road|to go on foot
+2|爱好|love|fond of|hobby
+2|不错|not|wrong|pretty good
+2|从小|from|small|since childhood
+2|回来|return|come|to come back
+2|回去|return|go|to go back
+2|进来|enter|come|to come in
+2|进去|enter|go|to go in
+2|姓名|surname|name|full name
+3|小心|small|heart|careful
+3|冰箱|ice|box|fridge
+3|电梯|electricity|ladder|lift
+3|耳机|ear|machine|headphones
+3|牙刷|tooth|brush|toothbrush
+3|雨衣|rain|clothing|raincoat
+3|西瓜|west|melon|watermelon
+3|黑板|black|board|blackboard
+3|花园|flower|park|garden
+3|地图|ground|picture|map
+3|短裤|short|trousers|shorts
+3|汽车|steam|vehicle|car
+3|铅笔|lead (metal)|pen|pencil
+3|网站|net|station|website
+3|外卖|outside|sell|takeaway food
+3|开心|open|heart|happy
+3|放心|let go|heart|to stop worrying
+3|马上|horse|on top|right away
+3|生气|give birth|air|angry
+3|高铁|high|iron|high-speed train
+3|爱人|love|person|husband or wife
+3|安全|peaceful|whole|safe
+3|搬家|move things|home|to move house
+3|报纸|report|paper|newspaper
+3|病人|illness|person|patient
+3|菜单|dish|list|menu
+3|草地|grass|ground|lawn
+3|词典|word|reference book|dictionary
+3|大衣|big|clothing|overcoat
+3|大人|big|person|adult
+3|担心|carry|heart|to worry
+3|东北|east|north|north-east
+3|动物|move|thing|animal
+3|发烧|send out|burn|to have a fever
+3|放假|let go|holiday|to have time off
+3|放学|let go|study|to finish the school day
+3|关心|close|heart|to care about
+3|关机|close|machine|to switch off a device
+3|见面|see|face|to meet up
+3|开花|open|flower|to blossom
+3|开会|open|meeting|to hold a meeting
+3|空调|air|adjust|air conditioner
+3|楼梯|building|ladder|stairs
+3|路口|road|mouth|road junction
+3|难看|difficult|look|ugly
+3|年轻|year|light in weight|young
+3|起飞|get up|fly|to take off, like a plane
+3|网球|net|ball|tennis
+3|新闻|new|hear|the news
+3|热情|hot|feeling|enthusiastic
+4|笑话|laugh|talk|joke
+4|粗心|rough|heart|careless
+4|伤心|wound|heart|sad
+4|背包|carry on your back|bag|backpack
+4|白酒|white|alcohol|strong Chinese spirit
+4|地球|ground|ball|planet Earth
+4|点头|dot|head|to nod
+4|堵车|block|vehicle|traffic jam
+4|短信|short|letter|text message
+4|房东|house|east|landlord
+4|红包|red|bundle|gift of money in an envelope
+4|加油|add|oil|"Go for it!"
+4|毛衣|wool|clothing|jumper
+4|月饼|moon|pastry|mooncake
+4|牙膏|tooth|paste|toothpaste
+4|眼镜|eye|mirror|glasses
+4|零钱|odd bits|money|small change
+4|零食|odd bits|food|snacks
+4|汽水|steam|water|fizzy drink
+4|酸奶|sour|milk|yoghurt
+4|茶叶|tea|leaf|tea leaves
+4|出口|go out|mouth|exit
+4|入口|enter|mouth|entrance
+4|打折|hit|fold|to give a discount
+4|打针|hit|needle|to give an injection
+4|打工|hit|work|to do a casual job
+4|客厅|guest|hall|living room
+4|登机|climb|machine|to board a plane
+4|风景|wind|view|scenery
+4|干杯|dry|cup|"Cheers!"
+4|歌手|song|hand|singer
+4|果汁|fruit|juice|fruit juice
+4|寒假|cold|holiday|winter break
+4|暑假|summer heat|holiday|summer break
+4|话剧|talk|drama|stage play
+4|加班|add|shift|to work overtime
+4|快餐|quick|meal|fast food
+4|快递|quick|hand over|courier delivery
+4|老家|old|home|hometown
+4|毛巾|hair|cloth|towel
+4|美食|beautiful|food|delicious food
+4|密码|secret|number|password
+4|农村|farming|village|countryside
+4|皮鞋|skin|shoe|leather shoes
+4|日记|day|record|diary
+4|食堂|food|hall|canteen
+4|停车|stop|vehicle|to park
+4|小说|small|say|novel
+4|心情|heart|feeling|mood
+4|热闹|hot|noisy|lively
+5|土豆|earth|bean|potato
+5|熬夜|endure|night|to stay up late
+5|充电|fill|electricity|to charge a battery
+5|台灯|table|lamp|desk lamp
+5|拖鞋|drag|shoe|slippers
+5|围巾|surround|cloth|scarf
+5|吸管|suck|tube|drinking straw
+5|火锅|fire|pot|hotpot
+5|黄瓜|yellow|melon|cucumber
+5|海鲜|sea|fresh|seafood
+5|剪刀|cut|knife|scissors
+5|毛笔|hair|pen|writing brush
+5|闹钟|noisy|clock|alarm clock
+5|鼠标|rat|mark|computer mouse
+5|手套|hand|cover|gloves
+5|气球|air|ball|balloon
+5|铁路|iron|road|railway
+5|卧室|lie down|room|bedroom
+5|玉米|jade|rice|sweetcorn
+5|名片|name|card|business card
+5|矛盾|spear|shield|contradiction
+5|车库|vehicle|storehouse|garage
+5|车祸|vehicle|disaster|road accident
+5|暴雨|violent|rain|rainstorm
+5|除夕|remove|evening|Chinese New Year's Eve
+5|胆小|courage|small|timid
+5|地震|ground|shake|earthquake
+5|豆腐|bean|rot|tofu
+5|豆浆|bean|thick liquid|soy milk
+5|动画|move|drawing|cartoon
+5|歌词|song|word|lyrics
+5|鼓掌|drum|palm of the hand|to clap
+5|黄金|yellow|metal|gold
+5|家务|home|task|housework
+5|减肥|reduce|fat|to lose weight
+5|键盘|key you press|tray|keyboard
+5|口味|mouth|taste|flavour
+5|口袋|mouth|sack|pocket
+5|开水|open|water|boiled water
+5|老板|old|board|boss
+5|离婚|leave|marriage|to divorce
+5|迷路|confused|road|to get lost
+5|明星|bright|star|celebrity
+5|农民|farming|people|farmer
+5|失眠|lose|sleep|unable to sleep
+5|失业|lose|profession|unemployed
+5|书架|book|rack|bookshelf
+5|跳远|jump|far|long jump
+5|信封|letter|seal|envelope
+5|阳台|sun|platform|balcony
+6|近视|near|sight|short-sighted
+6|白领|white|collar|office worker
+6|背心|back (body)|heart|vest
+6|耳环|ear|ring|earring
+6|钢笔|steel|pen|fountain pen
+6|花生|flower|birth|peanut
+6|滑雪|slide|snow|to ski
+6|化石|change|stone|fossil
+6|话筒|talk|tube|microphone
+6|火柴|fire|firewood|match for lighting
+6|酱油|sauce|oil|soy sauce
+6|脚印|foot|print|footprint
+6|轮椅|wheel|chair|wheelchair
+6|马虎|horse|tiger|sloppy
+6|闪电|flash|electricity|lightning
+6|石油|stone|oil|petroleum
+6|薯片|potato|slice|crisps
+6|童话|child|talk|fairy tale
+6|香水|fragrant|water|perfume
+6|水泥|water|mud|cement
+6|草原|grass|plain|grassland
+6|彩票|colourful|ticket|lottery ticket
+6|钓鱼|hook|fish|to go fishing
+6|灯笼|lamp|cage|lantern
+6|公主|public|master|princess
+6|滑冰|slide|ice|to ice-skate
+6|货车|goods|vehicle|lorry
+6|奖牌|prize|plaque|medal
+6|辣椒|spicy|pepper plant|chilli
+6|轮船|wheel|boat|steamship
+6|梅花|plum|flower|plum blossom
+6|内衣|inside|clothing|underwear
+6|热线|hot|thread|hotline
+6|山顶|mountain|peak|summit
+6|王子|king|child|prince
+6|台球|table|ball|pool or snooker
+6|太空|too|empty|outer space
+6|汤圆|soup|round|sweet rice balls in soup
+6|糖果|sugar|fruit|sweets
+6|天才|sky|talent|genius
+6|投票|throw|ticket|to vote
+6|文具|writing|tool|stationery
+6|香肠|fragrant|intestine|sausage
+6|项链|neck|chain|necklace
+6|血管|blood|tube|blood vessel
+6|浴室|bath|room|bathroom
+6|月球|moon|ball|the Moon as a place in space
+6|晕车|dizzy|vehicle|carsick
+6|字幕|written character|curtain|subtitles
+6|眉毛|brow|hair|eyebrow

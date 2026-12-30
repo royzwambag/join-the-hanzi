@@ -1,0 +1,28 @@
+{
+  "name": "join-the-hanzi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A web game for learning Chinese words by joining two characters.",
+  "license": "MIT",
+  "author": "Roy Zwambag (https://royzwambag.nl)",
+  "homepage": "https://jointhehanzi.royzwambag.nl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/royzwambag/join-the-hanzi.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "words": "node scripts/build-words.mjs",
+    "characters": "node scripts/build-characters.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Personal hosting setup
+wrangler.jsonc
+.wrangler/
+
+# Secrets
+.env*
+.dev.vars*
+!.env.example
+!.dev.vars.example
+
+# Logs
+*.log
+
+# Editors and local tools
+.idea/
+.vscode/
+.n8n-werk/
+.playwright-mcp/
+.DS_Store
