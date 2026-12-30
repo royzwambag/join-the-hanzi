@@ -61,4 +61,4 @@ Run `npm run build` and upload the `dist/` folder to any static host. There is n
 
 ## License
 
-The code is under the [MIT License](LICENSE). The HSK and Unicode data have their own licenses, listed in [third-party-notices.txt](public/third-party-notices.txt).
+The code is under the [MIT License](LICENSE). The HSK and Unicode data and the Font Awesome icon have their own licenses, listed in [third-party-notices.txt](public/third-party-notices.txt).

@@ -1,6 +1,6 @@
 Third-party notices
 
-This project includes data from the sources below. Their licenses apply to that data.
+This project includes data and an icon from the sources below. Their licenses apply to that material.
 
 Complete HSK Vocabulary
 
@@ -27,6 +27,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Font Awesome Free
+
+The icon in public/favicon.svg is the "language" icon from Font Awesome Free 5.15.4 by Fonticons, Inc. (https://fontawesome.com), licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). It was changed: only the 文 half is used, in white on a green square.
 
 CC-CEDICT
 
