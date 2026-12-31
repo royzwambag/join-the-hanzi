@@ -182,13 +182,12 @@ main {
 }
 
 .board {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
   gap: 6px;
 }
 
-.column {
-  display: grid;
+.pair {
+  display: flex;
   gap: inherit;
 }
 

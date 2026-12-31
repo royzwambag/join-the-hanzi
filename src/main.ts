@@ -95,12 +95,7 @@ function clues(): string {
 
 function typingField(): string {
   const side = target(round);
-  const label =
-    side === null
-      ? 'Now check them'
-      : canCheck(round)
-        ? `Check, or type the ${PLACES[side]} word`
-        : `Type pinyin for the ${PLACES[side]} word`;
+  const label = side === null ? 'Now check them' : `Type pinyin for the ${PLACES[side]} word`;
   return `
     <div class="typing">
       <input id="typed" type="text" role="combobox" aria-label="${label}" placeholder="${label}"
@@ -136,33 +131,31 @@ function drawSuggestions(): void {
 
 function board(): string {
   const open = round.phase === 'characters';
-  const column = (side: Side) => {
-    const tiles = round.tries[side].map(
-      ({ char, mark, sound }) => `
-        <div class="tile ${mark}" role="img" aria-label="${char}, ${MARK_NAMES[mark]}">
-          <span lang="zh-CN">${char}</span><small>${sound}</small>
-        </div>`,
-    );
+  const checked = ({ char, mark, sound }: { char: string; mark: keyof typeof MARK_NAMES; sound: string }) => `
+    <div class="tile ${mark}" role="img" aria-label="${char}, ${MARK_NAMES[mark]}">
+      <span lang="zh-CN">${char}</span><small>${sound}</small>
+    </div>`;
+  const current = (side: Side) => {
     const char = round.picks[side];
-    if (round.given === side) {
-      tiles.push(`
-        <div class="tile picked known" role="img" aria-label="${char}, given">
+    if (isKnown(round, side)) {
+      return `
+        <div class="tile picked known" role="img" aria-label="${char}, ${round.given === side ? 'given' : 'right'}">
           <span lang="zh-CN">${char}</span>
-        </div>`);
-    } else if (open && !isKnown(round, side)) {
-      tiles.push(
-        char
-          ? `<button class="tile picked" data-action="unpick" data-value="${side}" aria-label="Take back ${char}">
-              <span lang="zh-CN">${char}</span>
-            </button>`
-          : `<button class="tile ${target(round) === side ? 'next' : ''}" data-action="aim" data-value="${side}"
-              aria-label="Fill the ${PLACES[side]} character"></button>`,
-      );
+        </div>`;
     }
-    while (open && tiles.length < MAX_TRIES) tiles.push('<div class="tile later"></div>');
-    return `<div class="column">${tiles.join('')}</div>`;
+    return char
+      ? `<button class="tile picked" data-action="unpick" data-value="${side}" aria-label="Take back ${char}">
+          <span lang="zh-CN">${char}</span>
+        </button>`
+      : `<button class="tile ${target(round) === side ? 'next' : ''}" data-action="aim" data-value="${side}"
+          aria-label="Fill the ${PLACES[side]} character"></button>`;
   };
-  return `<div class="board">${column(0)}${column(1)}</div>`;
+  const rows = round.tries.map((pair) => pair.map(checked).join(''));
+  // The character hint can finish a word without a last check.
+  const solvedByHint = round.won && !round.tries.at(-1)?.every(({ mark }) => mark === 'green');
+  if (open || solvedByHint) rows.push(current(0) + current(1));
+  while (open && rows.length < MAX_TRIES) rows.push('<div class="tile later"></div>'.repeat(2));
+  return `<div class="board">${rows.map((row) => `<div class="pair">${row}</div>`).join('')}</div>`;
 }
 
 function tray(): string {
@@ -209,7 +202,7 @@ function help(): string {
     <dialog aria-labelledby="help-title">
       <h2 id="help-title">How to play</h2>
       <p>Two Chinese characters join into one word. You see what the word means.</p>
-      <p>Type the pinyin for a character, choose it, then check it. You have four tries for each one.</p>
+      <p>Type the pinyin for each character and choose it, then check both together. You have four tries.</p>
       <p>If the first character is <span lang="zh-CN">电</span> (diàn):</p>
       <ul>
         ${example('电', 'green', 'Right')}
@@ -310,26 +303,39 @@ function startRound(): void {
   round = newRound(nextWord(progress));
 }
 
-function describe({ side, char, outcome, synonym }: Checked): string {
-  const left = MAX_TRIES - round.tries[side].length;
-  const tries = `${left} ${left === 1 ? 'try' : 'tries'} left.`;
-  switch (outcome) {
+function describeGuess(char: string, mark: keyof typeof MARK_NAMES): string {
+  switch (mark) {
     case 'green':
       return `${char} is right.`;
     case 'yellow':
-      return `${char} goes in the other place. ${tries}`;
+      return `${char} goes in the other place.`;
     case 'sound':
-      return `${char}: same pinyin and tone, different character. ${tries}`;
+      return `${char}: same pinyin and tone, different character.`;
     case 'tone':
-      return `${char}: right pinyin, wrong tone. ${tries}`;
+      return `${char}: right pinyin, wrong tone.`;
     case 'grey':
-      return `${char} is not in the word. ${tries}`;
+      return `${char} is not in the word.`;
+  }
+}
+
+function describe(checked: Checked): string {
+  switch (checked.outcome) {
+    case 'marked': {
+      const left = MAX_TRIES - round.tries.length;
+      const marks = checked.sides.map((side) => {
+        const { char, mark } = checked.guesses[side];
+        return describeGuess(char, mark);
+      });
+      return `${marks.join(' ')} ${left} ${left === 1 ? 'try' : 'tries'} left.`;
+    }
     case 'repeat':
-      return `You already tried ${char} there.`;
+      return 'You already tried that pair. No try used.';
     case 'synonym':
-      return `${synonym} means that too, but look for another word. No try used.`;
-    case 'near':
-      return `${char} fits “${round.word.parts[side]}”, but this word uses another character. No try used.`;
+      return `${checked.synonym} means that too, but look for another word. No try used.`;
+    case 'near': {
+      const fits = checked.near.map(({ side, char }) => `${char} fits “${round.word.parts[side]}”`);
+      return `${fits.join(' and ')}, but this word uses another character. No try used.`;
+    }
   }
 }
 
@@ -352,7 +358,7 @@ function checkPicks(): void {
   if (round.phase === 'done') {
     finish();
   } else {
-    message = [...new Set(checked.map(describe))].join(' ');
+    message = checked ? describe(checked) : '';
   }
 }
 

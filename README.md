@@ -9,7 +9,7 @@ Play it at [jointhehanzi.royzwambag.nl](https://jointhehanzi.royzwambag.nl).
 ## How it works
 
 - There are 300 words: 50 for each level from HSK 1 to 6, using the newest HSK levels.
-- You check one character at a time, with four tries for each.
+- You guess both characters together, with four tries. A right character stays in place for the next guess.
 - You start with five stars. Each hint costs one.
 - Words you miss come back a few rounds later.
 - Progress is saved in your browser. There is no account.

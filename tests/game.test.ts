@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canCheck,
   CHARACTERS,
   check,
   joinPinyin,
@@ -31,9 +32,9 @@ function seeded(seed: number) {
 }
 
 const find = (word: string) => WORDS.find((w) => w.word === word)!;
-const guess = (round: Round, side: Side, char: string) => {
-  round.picks[side] = char;
-  return check(round)[0]?.outcome;
+const guess = (round: Round, left: string, right: string) => {
+  round.picks = [left, right];
+  return check(round);
 };
 
 describe('words', () => {
@@ -103,46 +104,44 @@ describe('a round', () => {
     expect(markGuess(find('机场'), 1, '长')).toEqual({ char: '长', mark: 'tone', sound: 'cháng' });
   });
 
-  it('checks one character at a time, in either order', () => {
+  it('checks both characters together, never just one', () => {
     const round = newRound(find('电脑'), seeded(1));
+    expect(check(round)).toBeNull();
     pick(round, '电');
-    expect(check(round)).toEqual([{ side: 0, char: '电', outcome: 'green' }]);
-    expect(round.phase).toBe('characters');
-    expect(round.picks).toEqual(['电', null]);
+    expect(canCheck(round)).toBe(false);
+    expect(check(round)).toBeNull();
+    expect(round).toMatchObject({ picks: ['电', null], tries: [] });
     pick(round, '脑');
-    check(round);
+    expect(check(round)?.outcome).toBe('marked');
     expect(round).toMatchObject({ phase: 'done', won: true });
     expect(starsFor(round)).toBe(5);
-
-    const other = newRound(find('电脑'), seeded(1));
-    other.side = 1;
-    pick(other, '脑');
-    expect(check(other)[0]).toMatchObject({ side: 1, outcome: 'green' });
-    pick(other, '电');
-    expect(other.picks).toEqual(['电', '脑']);
   });
 
-  it('checks both when both are filled, and nothing when empty', () => {
+  it('keeps a right character in place for the next guess', () => {
     const round = newRound(find('电脑'), seeded(1));
-    expect(check(round)).toEqual([]);
-    pick(round, '电');
+    expect(guess(round, '电', '茶')).toMatchObject({ outcome: 'marked', sides: [0, 1] });
+    expect(round.picks).toEqual(['电', null]);
+    expect(canCheck(round)).toBe(false);
     pick(round, '脑');
-    expect(check(round)).toHaveLength(2);
+    expect(check(round)).toMatchObject({ outcome: 'marked', sides: [1] });
     expect(round.won).toBe(true);
+    expect(round.tries).toHaveLength(2);
   });
 
-  it('gives each character its own four tries, and a repeat costs nothing', () => {
+  it('gives four tries per word, and a repeat costs nothing', () => {
     const round = newRound(find('电脑'), seeded(1));
     const wrong = round.tray.filter((c) =>
       ([0, 1] as const).every((side) => markGuess(round.word, side, c).mark === 'grey'),
     );
-    for (const c of wrong.slice(0, 3)) guess(round, 1, c);
-    expect(guess(round, 0, wrong[0]!)).toBe('grey');
-    expect(guess(round, 0, wrong[0]!)).toBe('repeat');
-    expect(round.tries.map((t) => t.length)).toEqual([1, 3]);
+    const [a, b, c, d] = wrong as [string, string, string, string];
+    guess(round, a, b);
+    expect(guess(round, a, b)?.outcome).toBe('repeat');
+    expect(round.tries).toHaveLength(1);
+    guess(round, a, c);
+    guess(round, a, d);
     expect(round.phase).toBe('characters');
-    guess(round, 1, wrong[3]!);
-    expect(round.tries[1]).toHaveLength(MAX_TRIES);
+    guess(round, b, a);
+    expect(round.tries).toHaveLength(MAX_TRIES);
     expect(round).toMatchObject({ phase: 'done', won: false });
     expect(starsFor(round)).toBe(0);
   });
@@ -153,7 +152,7 @@ describe('a round', () => {
     openHint(round, 'first');
     expect(starsFor(round)).toBe(4);
     for (const hint of ['second', 'tone', 'character'] as const) openHint(round, hint);
-    guess(round, 1, '话');
+    guess(round, '笑', '话');
     expect(round.won).toBe(true);
     expect(starsFor(round)).toBe(1);
   });
@@ -163,25 +162,24 @@ describe('a round', () => {
     openHint(round, 'character');
     expect(round.picks).toEqual(['电', null]);
     const other = newRound(find('电脑'), seeded(1));
-    guess(other, 0, '电');
+    guess(other, '电', '茶');
     openHint(other, 'character');
     expect(other).toMatchObject({ picks: ['电', '脑'], phase: 'done', won: true });
   });
 
-  it('does not use a try on part of another word with the same meaning', () => {
+  it('does not use a try on another word with the same meaning', () => {
     const round = newRound(find('开心'), seeded(1));
-    expect(guess(round, 0, '高')).toBe('synonym');
-    expect(round.picks).toEqual([null, null]);
-    expect(round.tries).toEqual([[], []]);
-    guess(round, 1, '心');
-    expect(guess(round, 0, '高')).not.toBe('synonym');
+    expect(guess(round, '高', '兴')).toEqual({ outcome: 'synonym', synonym: '高兴' });
+    expect(round).toMatchObject({ picks: [null, null], tries: [] });
+    expect(guess(round, '高', '心')?.outcome).toBe('marked');
   });
 
   it('does not use a try on another character with the same meaning', () => {
     const round = newRound(find('足球'), seeded(1));
     openHint(round, 'first');
-    expect(guess(round, 0, '脚')).toBe('near');
-    expect(round.tries[0]).toHaveLength(0);
+    expect(guess(round, '脚', '球')).toEqual({ outcome: 'near', near: [{ side: 0, char: '脚' }] });
+    // The other character stays, and nothing is given away about it.
+    expect(round).toMatchObject({ picks: [null, '球'], tries: [] });
   });
 });
 

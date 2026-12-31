@@ -30,8 +30,8 @@ export interface Round {
   picks: [string | null, string | null];
   /** Which place the player wants to fill first. */
   side: Side;
-  /** Guesses for the left and right character, each with its own four tries. */
-  tries: [Guess[], Guess[]];
+  /** The checked pairs, each a left and a right character. */
+  tries: [Guess, Guess][];
   hints: Hint[];
   /** Which character the character hint gave away. */
   given: Side | null;
@@ -128,7 +128,7 @@ export function newRound(word: Word, random: Random = Math.random): Round {
     tray: makeTray(word, random),
     picks: [null, null],
     side: 0,
-    tries: [[], []],
+    tries: [],
     hints: [],
     given: null,
     phase: 'characters',
@@ -149,7 +149,7 @@ export function markGuess(word: Word, side: Side, char: string): Guess {
 
 /** True when this side's character is already known, from a green tile or the hint. */
 export function isKnown(round: Round, side: Side): boolean {
-  return round.given === side || round.tries[side].some((g) => g.mark === 'green');
+  return round.given === side || round.tries.some((pair) => pair[side].mark === 'green');
 }
 
 export function isRuledOut(round: Round, char: string): boolean {
@@ -175,61 +175,61 @@ export function unpick(round: Round, side: Side): void {
   if (round.phase === 'characters' && !isKnown(round, side)) round.picks[side] = null;
 }
 
-type Outcome = Mark | 'repeat' | 'synonym' | 'near';
-
-export interface Checked {
-  side: Side;
-  char: string;
-  outcome: Outcome;
-  /** The other word this character could belong to, for 'synonym'. */
-  synonym?: string;
-}
-
-function waiting(round: Round): Side[] {
-  return ([0, 1] as const).filter((side) => round.picks[side] && !isKnown(round, side));
-}
+export type Checked =
+  | { outcome: 'marked'; guesses: [Guess, Guess]; /** The places that weren't known before. */ sides: Side[] }
+  | { outcome: 'repeat' }
+  | { outcome: 'synonym'; synonym: string }
+  | { outcome: 'near'; near: { side: Side; char: string }[] };
 
 export function canCheck(round: Round): boolean {
-  return round.phase === 'characters' && waiting(round).length > 0;
+  return round.phase === 'characters' && !round.picks.includes(null);
 }
 
-/** Checks whatever is filled in, one character or both. */
-export function check(round: Round): Checked[] {
-  if (!canCheck(round)) return [];
-  const checked = waiting(round).map((side) => checkSide(round, side));
-  for (const side of [0, 1] as const) {
-    round.picks[side] = isKnown(round, side) ? round.word.word[side]! : null;
-  }
-  settle(round);
-  return checked;
-}
-
-function checkSide(round: Round, side: Side): Checked {
+/** Checks both characters together. Only a marked pair uses a try. */
+export function check(round: Round): Checked | null {
   const { word, tries, hints } = round;
-  const char = round.picks[side]!;
-  if (tries[side].some((g) => g.char === char)) return { side, char, outcome: 'repeat' };
-  if (!word.word.includes(char)) {
-    const other = side === 0 ? 1 : 0;
-    const synonym = synonymsOf(word).find(
-      (s) => s[side] === char && (!isKnown(round, other) || s[other] === word.word[other]),
-    );
-    if (synonym) return { side, char, outcome: 'synonym', synonym };
-    // Only fair once the player has seen what this side means.
-    if (hints.includes(CARD_HINTS[side]) && sameMeaning(char, word.parts[side]!)) {
-      return { side, char, outcome: 'near' };
-    }
+  const [left, right] = round.picks;
+  if (!canCheck(round) || !left || !right) return null;
+  round.side = 0;
+  const sides = ([0, 1] as const).filter((side) => !isKnown(round, side));
+
+  if (tries.some(([a, b]) => a.char === left && b.char === right)) {
+    clear(round, sides);
+    return { outcome: 'repeat' };
   }
-  const guess = markGuess(word, side, char);
-  tries[side].push(guess);
-  return { side, char, outcome: guess.mark };
+  const synonym = synonymsOf(word).find((s) => s === left + right);
+  if (synonym) {
+    clear(round, sides);
+    return { outcome: 'synonym', synonym };
+  }
+  // Only fair once the player has seen what that side means.
+  const near = sides
+    .map((side) => ({ side, char: round.picks[side]! }))
+    .filter(
+      ({ side, char }) =>
+        hints.includes(CARD_HINTS[side]) && !word.word.includes(char) && sameMeaning(char, word.parts[side]!),
+    );
+  if (near.length) {
+    clear(round, near.map(({ side }) => side));
+    return { outcome: 'near', near };
+  }
+
+  const guesses: [Guess, Guess] = [markGuess(word, 0, left), markGuess(word, 1, right)];
+  tries.push(guesses);
+  clear(round, sides.filter((side) => !isKnown(round, side)));
+  settle(round);
+  return { outcome: 'marked', guesses, sides };
+}
+
+function clear(round: Round, sides: Side[]): void {
+  for (const side of sides) round.picks[side] = null;
 }
 
 function settle(round: Round): void {
-  const known = [isKnown(round, 0), isKnown(round, 1)];
-  if (known.every(Boolean)) {
+  if (isKnown(round, 0) && isKnown(round, 1)) {
     round.phase = 'done';
     round.won = true;
-  } else if (round.tries.some((t, side) => !known[side] && t.length >= MAX_TRIES)) {
+  } else if (round.tries.length >= MAX_TRIES) {
     round.phase = 'done';
   }
 }
